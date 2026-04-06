@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Notas e Moedas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="header">
+      <div class="header-icon">💰</div>
+      <h1>Troco Certo</h1>
+      <p class="subtitle">Menor quantidade possível de notas e moedas</p>
+    </header>
+
+    <main class="card">
+      <label for="valorInput" class="label">Valor em reais</label>
+      <div class="input-group">
+        <span class="prefix">R$</span>
+        <input
+          type="number"
+          id="valorInput"
+          placeholder="0.00"
+          min="0.01"
+          step="0.01"
+        />
+      </div>
+      <button id="btnCalcular" onclick="calcular()">Calcular</button>
+    </main>
+
+    <section id="resultado" class="resultado escondido">
+      <div class="bloco" id="blocoNotas">
+        <h2>NOTAS:</h2>
+        <ul id="listaNotas"></ul>
+      </div>
+      <div class="bloco" id="blocoMoedas">
+        <h2>MOEDAS:</h2>
+        <ul id="listaMoedas"></ul>
+      </div>
+    </section>
+
+    <p id="mensagemErro" class="erro escondido">Por favor, insira um valor válido maior que zero.</p>
+
+  </div>
+
+  <script src="dist/script.js" defer></script>
+</body>
+</html>

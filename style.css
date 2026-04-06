@@ -1,0 +1,222 @@
+/* =========================================
+   style.css — Calculadora de Notas e Moedas
+   ========================================= */
+
+/* ---- Variáveis de cor e estilo ---- */
+:root {
+  --verde:       #1a9e5c;
+  --verde-claro: #22c96e;
+  --verde-hover: #148a4e;
+  --fundo:       #f0f4f2;
+  --card-bg:     #ffffff;
+  --texto:       #1c2b24;
+  --texto-leve:  #5a7a6a;
+  --borda:       #d4e5dc;
+  --sombra:      0 4px 24px rgba(26, 158, 92, 0.10);
+  --radius:      14px;
+}
+
+/* ---- Reset básico ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Corpo da página ---- */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px 60px;
+}
+
+/* ---- Container principal ---- */
+.container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---- Cabeçalho ---- */
+.header {
+  text-align: center;
+  padding: 10px 0 4px;
+}
+
+.header-icon {
+  font-size: 2.4rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--verde);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--texto-leve);
+  margin-top: 4px;
+}
+
+/* ---- Card de entrada ---- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+  padding: 28px 24px 24px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---- Label ---- */
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-leve);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---- Input com prefixo R$ ---- */
+.input-group {
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.input-group:focus-within {
+  border-color: var(--verde);
+}
+
+.prefix {
+  background: var(--fundo);
+  padding: 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--verde);
+  line-height: 48px;
+  border-right: 2px solid var(--borda);
+  user-select: none;
+}
+
+input[type="number"] {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 14px;
+  font-size: 1.15rem;
+  font-family: inherit;
+  color: var(--texto);
+  background: transparent;
+  height: 48px;
+  /* esconder setas do input number */
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+/* ---- Botão ---- */
+button {
+  background-color: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  letter-spacing: 0.03em;
+}
+
+button:hover {
+  background-color: var(--verde-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ---- Resultado ---- */
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloco {
+  background: var(--card-bg);
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--sombra);
+}
+
+.bloco h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borda);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bloco ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bloco ul li {
+  font-size: 0.95rem;
+  color: var(--texto);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--fundo);
+  font-family: 'Courier New', monospace;
+}
+
+/* Itens zerados ficam levemente apagados */
+.bloco ul li.zero {
+  color: var(--texto-leve);
+}
+
+/* ---- Erro ---- */
+.erro {
+  text-align: center;
+  color: #c0392b;
+  background: #fdecea;
+  border: 1px solid #f5c6c2;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---- Utilitário ---- */
+.escondido {
+  display: none;
+}
